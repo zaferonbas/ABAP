@@ -8,9 +8,13 @@ IF zcl_pd_dialog=>confirm( iv_message = `Price is below cost. Continue?` ) <> 1.
 ENDIF.
 ```
 
+Background: [blog post on zonbas.com](https://zonbas.com/fiori-push-dialog-abap/).
+
 The OData request stays open while the user answers. The question is pushed to the browser over **ABAP Push Channels (APC)**. The request waits on an **ABAP Messaging Channel (AMC)** and continues as soon as the answer arrives.
 
 ## How it works
+
+![Sequence diagram of a question](docs/flow.png)
 
 1. The UI5 app gives each browser tab a random id. It sends the id with every OData call (`X-Tab-Id` header) and when it opens the WebSocket (`?tab=`).
 2. `zcl_pd_dialog` stores the question in `ZPD_QUESTION` and pushes it to that tab only.
